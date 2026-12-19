@@ -18,16 +18,13 @@ jobs:
         run: ls -la
       - name: Build Debug APK
         run: |
-          GRADLE_DIR=$(find . -maxdepth 3 -name "settings.gradle*" -o -name "build.gradle*" | head -n 1 | xargs dirname)
-          echo "Using project dir: $GRADLE_DIR"
-          cd "$GRADLE_DIR"
           if [ -f "./gradlew" ]; then
             chmod +x gradlew
             ./gradlew assembleDebug
           else
-            gradle wrapper --gradle-version 8.7
-            chmod +x gradlew
-            ./gradlew assembleDebug
+            echo "ERROR: No Android Gradle project found in repository."
+            find . -maxdepth 3
+            exit 1
           fi
       - uses: actions/upload-artifact@v4
         with:
